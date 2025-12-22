@@ -28,14 +28,14 @@ Hugo static site structure:
 
 **Purpose**: Project initialization and basic Hugo site structure
 
-- [ ] T001 Create Hugo site structure: `hugo new site portfolio-blog --format yaml`
-- [ ] T002 Initialize Git repository in portfolio-blog/ directory
-- [ ] T003 [P] Install Hugo theme as Git submodule in themes/ directory (PaperMod or Stack)
-- [ ] T004 [P] Create base directory structure: content/, layouts/, static/, static/images/
-- [ ] T005 Configure config.yaml with site metadata, menu, taxonomies, and theme settings
-- [ ] T006 [P] Setup linting tools: markdownlint-cli, yamllint, htmltest
-- [ ] T007 [P] Create .markdownlintrc and .yamllint configuration files
-- [ ] T008 Create README.md with Hugo setup and deployment instructions
+- [X] T001 Create Hugo site structure: `hugo new site portfolio-blog --format yaml`
+- [X] T002 Initialize Git repository in portfolio-blog/ directory
+- [X] T003 [P] Install Hugo theme as Git submodule in themes/ directory (PaperMod or Stack)
+- [X] T004 [P] Create base directory structure: content/, layouts/, static/, static/images/
+- [X] T005 Configure config.yaml with site metadata, menu, taxonomies, and theme settings
+- [X] T006 [P] Setup linting tools: markdownlint-cli, yamllint, htmltest
+- [X] T007 [P] Create .markdownlintrc and .yamllint configuration files
+- [X] T008 Create README.md with Hugo setup and deployment instructions
 
 ---
 
@@ -45,16 +45,16 @@ Hugo static site structure:
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Configure Hugo markup settings in config.yaml (Chroma syntax highlighting, goldmark renderer)
-- [ ] T010 [P] Setup Hugo image processing pipeline in config.yaml
-- [ ] T011 [P] Configure minification and performance settings in config.yaml
-- [ ] T012 Create layouts/_default/baseof.html base template with semantic HTML
-- [ ] T013 [P] Create layouts/partials/head.html with meta tags, SEO, and performance optimizations
-- [ ] T014 [P] Create layouts/partials/header.html with navigation menu
-- [ ] T015 [P] Create layouts/partials/footer.html with copyright and social links
-- [ ] T016 Create static/css/ directory and add custom CSS if needed (or rely on theme)
-- [ ] T017 [P] Create robots.txt in static/ for SEO
-- [ ] T018 Test Hugo server starts successfully: `hugo server -D`
+- [X] T009 Configure Hugo markup settings in config.yaml (Chroma syntax highlighting, goldmark renderer)
+- [X] T010 [P] Setup Hugo image processing pipeline in config.yaml
+- [X] T011 [P] Configure minification and performance settings in config.yaml
+- [X] T012 Create layouts/_default/baseof.html base template with semantic HTML
+- [X] T013 [P] Create layouts/partials/head.html with meta tags, SEO, and performance optimizations
+- [X] T014 [P] Create layouts/partials/header.html with navigation menu
+- [X] T015 [P] Create layouts/partials/footer.html with copyright and social links
+- [X] T016 Create static/css/ directory and add custom CSS if needed (or rely on theme)
+- [X] T017 [P] Create robots.txt in static/ for SEO
+- [X] T018 Test Hugo server starts successfully: `hugo server -D`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -68,15 +68,15 @@ Hugo static site structure:
 
 ### Implementation for User Story 1
 
-- [ ] T019 [US1] Create content/_index.md with profile front matter (name, headline, bio, photo, social links)
-- [ ] T020 [P] [US1] Add work experience array to content/_index.md front matter (title, company, dates, responsibilities)
-- [ ] T021 [P] [US1] Add education array to content/_index.md front matter (degree, institution, graduation date)
-- [ ] T022 [P] [US1] Add skills object to content/_index.md front matter (categorized by languages, frameworks, tools)
-- [ ] T023 [US1] Create or customize layouts/index.html template for homepage profile display
-- [ ] T024 [P] [US1] Add profile photo to static/images/ (optimized <200KB)
-- [ ] T025 [US1] Implement responsive CSS for profile sections (mobile, tablet, desktop)
-- [ ] T026 [US1] Add social media icons/links to header or footer partial
-- [ ] T027 [US1] Verify all profile data renders correctly with `hugo server`
+- [X] T019 [US1] Create content/_index.md with profile front matter (name, headline, bio, photo, social links)
+- [X] T020 [P] [US1] Add work experience array to content/_index.md front matter (title, company, dates, responsibilities)
+- [X] T021 [P] [US1] Add education array to content/_index.md front matter (degree, institution, graduation date)
+- [X] T022 [P] [US1] Add skills object to content/_index.md front matter (categorized by languages, frameworks, tools)
+- [X] T023 [US1] Create or customize layouts/index.html template for homepage profile display
+- [X] T024 [P] [US1] Add profile photo to static/images/ (optimized <200KB)
+- [X] T025 [US1] Implement responsive CSS for profile sections (mobile, tablet, desktop)
+- [X] T026 [US1] Add social media icons/links to header or footer partial
+- [X] T027 [US1] Verify all profile data renders correctly with `hugo server`
 - [ ] T028 [US1] Test responsive layout on mobile viewport (375px width)
 - [ ] T029 [US1] Test responsive layout on tablet viewport (768px width)
 - [ ] T030 [US1] Validate HTML structure with htmltest
@@ -94,22 +94,22 @@ Hugo static site structure:
 
 ### Implementation for User Story 2
 
-- [ ] T032 [US2] Create content/blog/_index.md for blog section homepage
-- [ ] T033 [P] [US2] Create content/blog/posts/ directory for blog post markdown files
-- [ ] T034 [P] [US2] Create sample blog post content/blog/posts/getting-started-hugo.md with full front matter
-- [ ] T035 [P] [US2] Create 2-3 additional sample blog posts for testing listing and navigation
-- [ ] T036 [US2] Create layouts/blog/list.html template for blog listing page
-- [ ] T037 [US2] Implement blog post cards with title, excerpt, date, categories in list template
-- [ ] T038 [US2] Create layouts/blog/single.html template for individual blog post pages
-- [ ] T039 [US2] Add post metadata display (date, reading time, categories, tags) to single template
-- [ ] T040 [US2] Implement syntax highlighting for code blocks using Chroma
-- [ ] T041 [US2] Add related posts section to single post template (based on tags/categories)
-- [ ] T042 [US2] Create layouts/partials/post-navigation.html for previous/next post links
-- [ ] T043 [P] [US2] Add RSS feed template customization in layouts/blog/rss.xml (optional override)
-- [ ] T044 [US2] Implement category filtering on blog listing page
-- [ ] T045 [US2] Create layouts/taxonomy/category.html for category archive pages
-- [ ] T046 [US2] Create layouts/taxonomy/tag.html for tag archive pages
-- [ ] T047 [US2] Add social sharing buttons to blog posts (Twitter, LinkedIn)
+- [X] T032 [US2] Create content/blog/_index.md for blog section homepage
+- [X] T033 [P] [US2] Create content/blog/posts/ directory for blog post markdown files
+- [X] T034 [P] [US2] Create sample blog post content/blog/posts/getting-started-hugo.md with full front matter
+- [X] T035 [P] [US2] Create 2-3 additional sample blog posts for testing listing and navigation
+- [X] T036 [US2] Create layouts/blog/list.html template for blog listing page
+- [X] T037 [US2] Implement blog post cards with title, excerpt, date, categories in list template
+- [X] T038 [US2] Create layouts/blog/single.html template for individual blog post pages
+- [X] T039 [US2] Add post metadata display (date, reading time, categories, tags) to single template
+- [X] T040 [US2] Implement syntax highlighting for code blocks using Chroma
+- [X] T041 [US2] Add related posts section to single post template (based on tags/categories)
+- [X] T042 [US2] Create layouts/partials/post-navigation.html for previous/next post links
+- [X] T043 [P] [US2] Add RSS feed template customization in layouts/blog/rss.xml (optional override)
+- [X] T044 [US2] Implement category filtering on blog listing page
+- [X] T045 [US2] Create layouts/taxonomy/category.html for category archive pages
+- [X] T046 [US2] Create layouts/taxonomy/tag.html for tag archive pages
+- [X] T047 [US2] Add social sharing buttons to blog posts (Twitter, LinkedIn)
 - [ ] T048 [US2] Verify blog posts display in reverse chronological order (Acceptance: Newest first)
 - [ ] T049 [US2] Test category filtering works correctly (Acceptance: Only posts in selected category shown)
 - [ ] T050 [US2] Validate markdown syntax highlighting for 10+ languages (Acceptance: SC-007)
