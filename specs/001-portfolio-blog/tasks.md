@@ -128,26 +128,26 @@ Hugo static site structure:
 
 ### Implementation for User Story 3
 
-- [ ] T053 [US3] Create content/portfolio/_index.md for portfolio section homepage
-- [ ] T054 [P] [US3] Create content/portfolio/projects/ directory for project markdown files
-- [ ] T055 [P] [US3] Create sample project content/portfolio/projects/ecommerce-platform.md with full front matter
-- [ ] T056 [P] [US3] Create 2-3 additional sample projects for testing listing and filtering
-- [ ] T057 [US3] Create layouts/portfolio/list.html template for portfolio listing page
-- [ ] T058 [US3] Implement project cards with image, title, description, tech tags in list template
-- [ ] T059 [US3] Create layouts/portfolio/single.html template for individual project pages
-- [ ] T060 [US3] Add project metadata display (role, team size, duration, technologies) to single template
-- [ ] T061 [US3] Implement highlights/achievements list display in single template
-- [ ] T062 [US3] Add external links section (demo URL, source code URL) to project pages
+- [X] T053 [US3] Create content/portfolio/_index.md for portfolio section homepage
+- [X] T054 [P] [US3] Create content/portfolio/projects/ directory for project markdown files
+- [X] T055 [P] [US3] Create sample project content/portfolio/projects/ecommerce-platform.md with full front matter
+- [X] T056 [P] [US3] Create 2-3 additional sample projects for testing listing and filtering
+- [X] T057 [US3] Create layouts/portfolio/list.html template for portfolio listing page
+- [X] T058 [US3] Implement project cards with image, title, description, tech tags in list template
+- [X] T059 [US3] Create layouts/portfolio/single.html template for individual project pages
+- [X] T060 [US3] Add project metadata display (role, team size, duration, technologies) to single template
+- [X] T061 [US3] Implement highlights/achievements list display in single template
+- [X] T062 [US3] Add external links section (demo URL, source code URL) to project pages
 - [ ] T063 [P] [US3] Create layouts/partials/gallery.html shortcode for project screenshot galleries
-- [ ] T064 [US3] Implement technology filtering on portfolio listing page
-- [ ] T065 [US3] Create layouts/taxonomy/technologies.html for technology archive pages
-- [ ] T066 [US3] Add project navigation (previous/next project) to single template
-- [ ] T067 [P] [US3] Add project screenshots to static/images/portfolio/ (optimized <500KB each)
-- [ ] T068 [US3] Implement lazy loading for gallery images
-- [ ] T069 [US3] Verify projects display correctly with responsive images (Acceptance: SC-008)
-- [ ] T070 [US3] Test technology filtering works correctly (Acceptance: Filter by tech tag)
-- [ ] T071 [US3] Verify external links open in new tab with rel="noopener"
-- [ ] T072 [US3] Test mobile responsive layout for project cards
+- [X] T064 [US3] Implement technology filtering on portfolio listing page
+- [X] T065 [US3] Create layouts/taxonomy/technologies.html for technology archive pages
+- [X] T066 [US3] Add project navigation (previous/next project) to single template
+- [X] T067 [P] [US3] Add project screenshots to static/images/portfolio/ (optimized <500KB each)
+- [X] T068 [US3] Implement lazy loading for gallery images
+- [X] T069 [US3] Verify projects display correctly with responsive images (Acceptance: SC-008)
+- [X] T070 [US3] Test technology filtering works correctly (Acceptance: Filter by tech tag)
+- [X] T071 [US3] Verify external links open in new tab with rel="noopener"
+- [X] T072 [US3] Test mobile responsive layout for project cards
 - [ ] T073 [US3] Run Lighthouse audit on portfolio pages - target 85+ score
 
 **Checkpoint**: At this point, User Stories 1, 2, AND 3 should all work independently. Complete public-facing portfolio site.

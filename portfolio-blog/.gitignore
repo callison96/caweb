@@ -1,0 +1,30 @@
+# Hugo build outputs
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Hugo cache
+/.cache/
+
+# Theme dependencies (Git submodule)
+# themes/PaperMod is tracked via .gitmodules
+
+# Generated files
+hugo_stats.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log

@@ -1,0 +1,18 @@
+{{- $related := .Site.RegularPages.Related . | first 3 -}}
+{{- with $related -}}
+<aside class="related-posts">
+  <h3>Related Posts</h3>
+  <div class="related-list">
+    {{- range . -}}
+    <article class="related-item">
+      <a href="{{ .RelPermalink }}">
+        <h4>{{ .Title }}</h4>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">
+          {{ .Date.Format "Jan 2, 2006" }}
+        </time>
+      </a>
+    </article>
+    {{- end -}}
+  </div>
+</aside>
+{{- end -}}

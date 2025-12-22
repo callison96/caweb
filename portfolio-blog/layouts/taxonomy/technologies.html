@@ -1,0 +1,58 @@
+{{ define "main" }}
+<div class="taxonomy-page">
+  <header class="taxonomy-header">
+    <h1>Technology: {{ .Title }}</h1>
+    <p class="taxonomy-count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}project{{ else }}projects{{ end }}</p>
+  </header>
+  
+  <div class="portfolio-projects">
+    {{ range .Pages }}
+    <article class="project-card">
+      {{ with .Params.image }}
+      <div class="project-image">
+        <a href="{{ $.RelPermalink }}">
+          <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+        </a>
+      </div>
+      {{ end }}
+      
+      <div class="project-content">
+        <header class="project-header">
+          <h2 class="project-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+          
+          <div class="project-meta">
+            {{ with .Params.role }}
+            <span class="project-role">{{ . }}</span>
+            {{ end }}
+            {{ with .Params.duration }}
+            <span class="meta-separator">•</span>
+            <span class="project-duration">{{ . }}</span>
+            {{ end }}
+          </div>
+        </header>
+        
+        {{ with .Description }}
+        <p class="project-description">{{ . }}</p>
+        {{ end }}
+        
+        {{ with .Params.technologies }}
+        <div class="project-technologies">
+          {{ range first 6 . }}
+          <span class="tech-badge">{{ . }}</span>
+          {{ end }}
+        </div>
+        {{ end }}
+        
+        <a href="{{ .RelPermalink }}" class="project-link-primary">View Project →</a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  
+  <div class="taxonomy-back">
+    <a href="/portfolio/">← Back to all projects</a>
+  </div>
+</div>
+{{ end }}
