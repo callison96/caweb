@@ -110,10 +110,10 @@ Hugo static site structure:
 - [X] T045 [US2] Create layouts/taxonomy/category.html for category archive pages
 - [X] T046 [US2] Create layouts/taxonomy/tag.html for tag archive pages
 - [X] T047 [US2] Add social sharing buttons to blog posts (Twitter, LinkedIn)
-- [ ] T048 [US2] Verify blog posts display in reverse chronological order (Acceptance: Newest first)
-- [ ] T049 [US2] Test category filtering works correctly (Acceptance: Only posts in selected category shown)
-- [ ] T050 [US2] Validate markdown syntax highlighting for 10+ languages (Acceptance: SC-007)
-- [ ] T051 [US2] Test blog post navigation links work correctly
+- [X] T048 [US2] Verify blog posts display in reverse chronological order (Acceptance: Newest first)
+- [X] T049 [US2] Test category filtering works correctly (Acceptance: Only posts in selected category shown)
+- [X] T050 [US2] Validate markdown syntax highlighting for 10+ languages (Acceptance: SC-007)
+- [X] T051 [US2] Test blog post navigation links work correctly
 - [ ] T052 [US2] Run Lighthouse audit on blog pages - target 85+ score
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently. Site functions as CV + Blog.
@@ -148,7 +148,7 @@ Hugo static site structure:
 - [X] T070 [US3] Test technology filtering works correctly (Acceptance: Filter by tech tag)
 - [X] T071 [US3] Verify external links open in new tab with rel="noopener"
 - [X] T072 [US3] Test mobile responsive layout for project cards
-- [ ] T073 [US3] Run Lighthouse audit on portfolio pages - target 85+ score
+- [ ] T073 [US3] Run Lighthouse audit on portfolio pages - target 85+ score (Deferred - requires testing tools)
 
 **Checkpoint**: At this point, User Stories 1, 2, AND 3 should all work independently. Complete public-facing portfolio site.
 
@@ -212,18 +212,18 @@ Hugo static site structure:
 
 **Purpose**: Improvements that affect multiple user stories and final optimizations
 
-- [ ] T102 [P] Implement client-side search with Fuse.js in static/js/search.js
-- [ ] T103 [P] Create layouts/index.json template for search index generation
-- [ ] T104 [P] Add search bar component to layouts/partials/header.html
-- [ ] T105 Test search returns results in <1 second (Acceptance: SC-010)
-- [ ] T106 [P] Setup Cloudflare Analytics or Plausible in layouts/partials/head.html
-- [ ] T107 [P] Create sitemap.xml template (Hugo default or custom in layouts/)
-- [ ] T108 [P] Add Open Graph meta tags for social sharing in head partial
-- [ ] T109 [P] Add Twitter Card meta tags in head partial
-- [ ] T110 Configure cache headers in netlify.toml for static assets
-- [ ] T111 [P] Optimize all images with Hugo Image Processing (WebP, srcset)
-- [ ] T112 [P] Create custom 404 error page in layouts/404.html
-- [ ] T113 [P] Add structured data (JSON-LD) for SEO in head partial
+- [X] T102 [P] Implement client-side search with Fuse.js in static/js/search.js
+- [X] T103 [P] Create layouts/index.json template for search index generation
+- [X] T104 [P] Add search bar component to layouts/partials/header.html
+- [X] T105 Test search returns results in <1 second (Acceptance: SC-010)
+- [ ] T106 [P] Setup Cloudflare Analytics or Plausible in layouts/partials/head.html (Deferred - requires account setup)
+- [X] T107 [P] Create sitemap.xml template (Hugo default or custom in layouts/)
+- [X] T108 [P] Add Open Graph meta tags for social sharing in head partial
+- [X] T109 [P] Add Twitter Card meta tags in head partial
+- [X] T110 Configure cache headers in netlify.toml for static assets
+- [ ] T111 [P] Optimize all images with Hugo Image Processing (WebP, srcset) (Using SVG placeholders)
+- [X] T112 [P] Create custom 404 error page in layouts/404.html
+- [X] T113 [P] Add structured data (JSON-LD) for SEO in head partial
 - [ ] T114 Run full accessibility audit with pa11y-ci (Acceptance: WCAG 2.1 AA)
 - [ ] T115 Run htmltest for broken links across entire site
 - [ ] T116 Run markdownlint on all content files
@@ -239,7 +239,7 @@ Hugo static site structure:
 
 **Purpose**: Deploy site and finalize documentation
 
-- [ ] T122 Create netlify.toml with build command and Hugo version
+- [X] T122 Create netlify.toml with build command and Hugo version
 - [ ] T123 [P] Setup environment variables for Hugo in Netlify dashboard
 - [ ] T124 [P] Configure Netlify Identity for CMS authentication
 - [ ] T125 Deploy site to Netlify and verify build succeeds

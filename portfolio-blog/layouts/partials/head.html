@@ -44,7 +44,50 @@
 <!-- Custom CSS -->
 <link rel="stylesheet" href="/css/custom.css">
 
+<!-- Search: Fuse.js library -->
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js" integrity="sha384-uRFjCd+u7x2LXHhH7Tw1YVUy7wPvWFYNPKAchFIH5aSQA3p5RTDL7LzZAm6L6cxw" crossorigin="anonymous"></script>
+<script defer src="/js/search.js"></script>
+
 <!-- Performance: Preconnect to external domains -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Structured Data (JSON-LD) for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{{ if .IsHome }}WebSite{{ else if eq .Section "blog" }}BlogPosting{{ else if eq .Section "portfolio" }}CreativeWork{{ else }}WebPage{{ end }}",
+  "name": "{{ .Title }}",
+  "url": "{{ .Permalink }}",
+  "description": "{{ .Description | default .Site.Params.description }}",
+  {{- if .IsHome -}}
+  "author": {
+    "@type": "Person",
+    "name": "{{ .Site.Params.author }}"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "{{ .Site.Params.author }}"
+  }
+  {{- else if eq .Section "blog" -}}
+  "headline": "{{ .Title }}",
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ .Site.Params.author }}"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "{{ .Site.Params.author }}"
+  }
+  {{- else if eq .Section "portfolio" -}}
+  "creator": {
+    "@type": "Person",
+    "name": "{{ .Site.Params.author }}"
+  },
+  "dateCreated": "{{ .Date.Format "2006-01-02" }}"
+  {{- end -}}
+}
+</script>
 
