@@ -70,6 +70,49 @@ body {
   border: none;
   cursor: pointer;
   padding: 0.5rem;
+  z-index: 100;
+}
+
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  position: relative;
+  transition: background 0.3s;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  position: absolute;
+  transition: transform 0.3s;
+}
+
+.hamburger::before {
+  top: -8px;
+}
+
+.hamburger::after {
+  top: 8px;
+}
+
+.menu-toggle[aria-expanded="true"] .hamburger {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .hamburger::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .hamburger::after {
+  transform: rotate(-45deg);
+  top: 0;
 }
 
 .nav-menu {
@@ -83,6 +126,8 @@ body {
   margin: 0;
   padding: 0;
   display: none;
+  z-index: 99;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .nav-menu.active {
@@ -348,17 +393,36 @@ body {
   color: var(--color-primary);
 }
 
+/* Mobile (below 768px) - Ensure hamburger is visible */
+@media (max-width: 767px) {
+  .menu-toggle {
+    display: block !important;
+    position: relative;
+    z-index: 101;
+  }
+  
+  .nav-menu {
+    position: absolute;
+    display: none;
+  }
+  
+  .nav-menu.active {
+    display: block !important;
+  }
+}
+
 /* Tablet (768px+) */
 @media (min-width: 768px) {
   .menu-toggle {
-    display: none;
+    display: none !important;
   }
   
   .nav-menu {
     position: static;
-    display: flex;
+    display: flex !important;
     gap: var(--spacing-md);
     border: none;
+    box-shadow: none;
   }
   
   .nav-item {
@@ -1435,11 +1499,13 @@ body {
 /* Mobile responsive for search */
 @media (max-width: 768px) {
   #search-input {
-    width: 150px;
+    width: 100%;
+    max-width: 200px;
   }
   
   #search-input:focus {
-    width: 180px;
+    width: 100%;
+    max-width: 250px;
   }
   
   .search-results {
@@ -1451,6 +1517,21 @@ body {
   .search-item {
     width: 100%;
     margin-top: var(--spacing-sm);
+    border-top: none;
+  }
+  
+  .search-container {
+    padding: var(--spacing-sm);
+  }
+  
+  /* Ensure nav links are visible on mobile */
+  .nav-link {
+    padding: var(--spacing-md);
+    font-size: 1rem;
+  }
+  
+  .nav-item {
+    width: 100%;
   }
 }
 
