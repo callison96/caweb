@@ -1,0 +1,119 @@
+baseURL: https://example.org/
+languageCode: en-us
+title: Christopher's Portfolio and Blog
+theme: PaperMod
+
+# Site metadata
+params:
+  author: Your Name
+  description: "Portfolio and blog showcasing software engineering work, technical writing, and professional experience."
+  keywords: ["software engineer", "portfolio", "blog", "programming"]
+  
+  # Social links
+  socialIcons:
+    - name: github
+      url: "https://github.com/yourusername"
+    - name: linkedin
+      url: "https://linkedin.com/in/yourusername"
+    - name: email
+      url: "mailto:your.email@example.com"
+  
+  # Homepage settings
+  homeInfoParams:
+    Title: "Software Engineer"
+    Content: "Welcome to my portfolio and blog. I build scalable software solutions and share insights about technology."
+  
+  # Show reading time and word count
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowCodeCopyButtons: true
+  
+  # Enable search
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+# Menu configuration
+menu:
+  main:
+    - identifier: home
+      name: Home
+      url: /
+      weight: 10
+    - identifier: blog
+      name: Blog
+      url: /blog/
+      weight: 20
+    - identifier: portfolio
+      name: Portfolio
+      url: /portfolio/
+      weight: 30
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 40
+
+# Taxonomies
+taxonomies:
+  category: categories
+  tag: tags
+  tech: technologies
+
+# Output formats (includes RSS)
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON  # For search index
+  section:
+    - HTML
+    - RSS
+
+# Privacy settings
+privacy:
+  googleAnalytics:
+    anonymizeIP: true
+    disable: false
+    respectDoNotTrack: true
+  
+# Build settings
+build:
+  writeStats: true
+
+# Markup configuration (T009)
+markup:
+  goldmark:
+    renderer:
+      unsafe: true  # Allow HTML in markdown
+  highlight:
+    anchorLineNos: false
+    codeFences: true
+    guessSyntax: true
+    lineNos: true
+    lineNumbersInTable: true
+    noClasses: false
+    style: monokai
+    tabWidth: 2
+
+# Image processing (T010)
+imaging:
+  resampleFilter: Lanczos
+  quality: 85
+  anchor: Smart
+
+# Minification (T011)
+minify:
+  disableXML: false
+  minifyOutput: true
+  tdewolff:
+    html:
+      keepWhitespace: false
+    css:
+      precision: 2
+    js:
+      precision: 2

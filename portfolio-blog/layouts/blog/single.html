@@ -1,0 +1,60 @@
+{{ define "main" }}
+<article class="blog-post">
+  <header class="post-header">
+    {{ with .Params.categories }}
+    <div class="post-categories">
+      {{ range . }}
+      <a href="/categories/{{ . | urlize }}" class="category-badge">{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+    
+    <h1 class="post-title">{{ .Title }}</h1>
+    
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">
+        {{ .Date.Format "January 2, 2006" }}
+      </time>
+      {{ with .ReadingTime }}
+      <span class="meta-separator">•</span>
+      <span class="reading-time">{{ . }} min read</span>
+      {{ end }}
+      {{ with .WordCount }}
+      <span class="meta-separator">•</span>
+      <span class="word-count">{{ . }} words</span>
+      {{ end }}
+    </div>
+    
+    {{ with .Description }}
+    <p class="post-description">{{ . }}</p>
+    {{ end }}
+  </header>
+  
+  {{ with .Params.image }}
+  <div class="post-featured-image">
+    <img src="{{ . }}" alt="{{ $.Title }}" loading="eager">
+  </div>
+  {{ end }}
+  
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+  
+  <footer class="post-footer">
+    {{ with .Params.tags }}
+    <div class="post-tags">
+      <strong>Tags:</strong>
+      {{ range . }}
+      <a href="/tags/{{ . | urlize }}" class="tag">{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+    
+    {{ partial "post-navigation.html" . }}
+    
+    {{ partial "share-buttons.html" . }}
+    
+    {{ partial "related-posts.html" . }}
+  </footer>
+</article>
+{{ end }}

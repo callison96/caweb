@@ -1,0 +1,27 @@
+{{- $pages := where .Site.RegularPages "Section" .Section -}}
+{{- $currentIndex := 0 -}}
+{{- range $index, $page := $pages -}}
+  {{- if eq $page.RelPermalink $.RelPermalink -}}
+    {{- $currentIndex = $index -}}
+  {{- end -}}
+{{- end -}}
+
+<nav class="post-navigation">
+  <div class="nav-links">
+    {{- if gt $currentIndex 0 -}}
+    {{- $prev := index $pages (sub $currentIndex 1) -}}
+    <a href="{{ $prev.RelPermalink }}" class="nav-previous">
+      <span class="nav-label">← Previous</span>
+      <span class="nav-title">{{ $prev.Title }}</span>
+    </a>
+    {{- end -}}
+    
+    {{- if lt $currentIndex (sub (len $pages) 1) -}}
+    {{- $next := index $pages (add $currentIndex 1) -}}
+    <a href="{{ $next.RelPermalink }}" class="nav-next">
+      <span class="nav-label">Next →</span>
+      <span class="nav-title">{{ $next.Title }}</span>
+    </a>
+    {{- end -}}
+  </div>
+</nav>

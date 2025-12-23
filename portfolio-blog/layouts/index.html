@@ -1,0 +1,173 @@
+{{ define "main" }}
+<article class="profile-page">
+  <header class="profile-header">
+    {{ with .Params.photo }}
+    <div class="profile-photo">
+      <img src="{{ . }}" alt="{{ $.Title }}" loading="eager">
+    </div>
+    {{ end }}
+    
+    <div class="profile-intro">
+      <h1 class="profile-name">{{ .Title }}</h1>
+      {{ with .Params.headline }}
+      <p class="profile-headline">{{ . }}</p>
+      {{ end }}
+      
+      {{ with .Params.location }}
+      <p class="profile-location">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        {{ . }}
+      </p>
+      {{ end }}
+      
+      <div class="profile-contact">
+        {{ with .Params.email }}
+        <a href="mailto:{{ . }}" class="contact-link">{{ . }}</a>
+        {{ end }}
+        {{ with .Params.phone }}
+        <span class="contact-divider">•</span>
+        <a href="tel:{{ . }}" class="contact-link">{{ . }}</a>
+        {{ end }}
+      </div>
+    </div>
+  </header>
+  
+  {{ with .Params.bio }}
+  <section class="profile-bio">
+    <p>{{ . }}</p>
+  </section>
+  {{ end }}
+  
+  {{ with .Params.social }}
+  <section class="profile-social">
+    {{ range . }}
+    <a href="{{ .url }}" class="social-button" aria-label="{{ .name }}" rel="noopener noreferrer" target="_blank">
+      <span class="social-icon">{{ partial "icons/social.html" . }}</span>
+      <span class="social-name">{{ .name }}</span>
+    </a>
+    {{ end }}
+  </section>
+  {{ end }}
+  
+  {{ with .Params.experience }}
+  <section class="profile-section">
+    <h2 class="section-title">Work Experience</h2>
+    <div class="experience-list">
+      {{ range . }}
+      <article class="experience-item">
+        <div class="experience-header">
+          <h3 class="job-title">{{ .title }}</h3>
+          <div class="job-meta">
+            <span class="company">{{ .company }}</span>
+            {{ with .location }}<span class="location">• {{ . }}</span>{{ end }}
+          </div>
+          <div class="job-dates">
+            <time datetime="{{ .startDate }}">
+              {{ .startDate }}
+            </time>
+            <span class="date-separator">–</span>
+            {{ if .current }}
+            <span class="current-badge">Present</span>
+            {{ else }}
+            <time datetime="{{ .endDate }}">
+              {{ .endDate }}
+            </time>
+            {{ end }}
+          </div>
+        </div>
+        {{ with .responsibilities }}
+        <div class="job-responsibilities">
+          {{ . | markdownify }}
+        </div>
+        {{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+  
+  {{ with .Params.education }}
+  <section class="profile-section">
+    <h2 class="section-title">Education</h2>
+    <div class="education-list">
+      {{ range . }}
+      <article class="education-item">
+        <h3 class="degree">{{ .degree }}</h3>
+        <div class="institution-meta">
+          <span class="institution">{{ .institution }}</span>
+          {{ with .location }}<span class="location">• {{ . }}</span>{{ end }}
+        </div>
+        {{ with .graduationDate }}
+        <div class="graduation-date">
+          <time datetime="{{ . }}">Graduated {{ . }}</time>
+        </div>
+        {{ end }}
+        {{ with .achievements }}
+        <div class="achievements">
+          {{ . | markdownify }}
+        </div>
+        {{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+  
+  {{ with .Params.skills }}
+  <section class="profile-section">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      {{ with .languages }}
+      <div class="skill-category">
+        <h3 class="category-name">Languages</h3>
+        <ul class="skill-tags">
+          {{ range . }}
+          <li class="skill-tag">{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+      
+      {{ with .frameworks }}
+      <div class="skill-category">
+        <h3 class="category-name">Frameworks & Libraries</h3>
+        <ul class="skill-tags">
+          {{ range . }}
+          <li class="skill-tag">{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+      
+      {{ with .tools }}
+      <div class="skill-category">
+        <h3 class="category-name">Tools & Platforms</h3>
+        <ul class="skill-tags">
+          {{ range . }}
+          <li class="skill-tag">{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+      
+      {{ with .methodologies }}
+      <div class="skill-category">
+        <h3 class="category-name">Methodologies</h3>
+        <ul class="skill-tags">
+          {{ range . }}
+          <li class="skill-tag">{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+  
+  {{ with .Content }}
+  <section class="profile-content">
+    {{ . }}
+  </section>
+  {{ end }}
+</article>
+{{ end }}

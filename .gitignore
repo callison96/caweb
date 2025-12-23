@@ -1,0 +1,46 @@
+# Hugo build outputs
+/public
+/resources/_gen
+.hugo_build.lock
+
+# Node.js dependencies (for CMS)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.tmp
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+
+# Hugo cache
+.cache/
+
+# Netlify
+.netlify/

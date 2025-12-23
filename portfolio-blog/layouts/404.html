@@ -1,0 +1,169 @@
+{{ define "main" }}
+<div class="error-404">
+  <div class="error-container">
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">Page Not Found</h2>
+    <p class="error-message">
+      Sorry, the page you're looking for doesn't exist or has been moved.
+    </p>
+    
+    <div class="error-actions">
+      <a href="{{ .Site.BaseURL }}" class="btn-primary">Go Home</a>
+      <a href="/blog/" class="btn-secondary">Browse Blog</a>
+      <a href="/portfolio/" class="btn-secondary">View Portfolio</a>
+    </div>
+    
+    <div class="error-search">
+      <p>Try searching for what you need:</p>
+      <div class="search-container-404">
+        <input type="search" id="search-input-404" placeholder="Search..." aria-label="Search site">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.error-404 {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+}
+
+.error-container {
+  text-align: center;
+  max-width: 600px;
+}
+
+.error-code {
+  font-size: 8rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.error-title {
+  font-size: 2.5rem;
+  margin: var(--spacing-md) 0;
+  color: var(--color-text);
+}
+
+.error-message {
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+  margin: var(--spacing-lg) 0;
+  line-height: 1.7;
+}
+
+.error-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: var(--spacing-xl) 0;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--color-tag);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.error-search {
+  margin-top: var(--spacing-xl);
+}
+
+.error-search p {
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-sm);
+}
+
+.search-container-404 {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+#search-input-404 {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+#search-input-404:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+@media (max-width: 768px) {
+  .error-code {
+    font-size: 6rem;
+  }
+  
+  .error-title {
+    font-size: 2rem;
+  }
+  
+  .error-actions {
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+// Connect 404 search to main search functionality
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInput404 = document.getElementById('search-input-404');
+  const mainSearchInput = document.getElementById('search-input');
+  
+  if (searchInput404 && mainSearchInput) {
+    searchInput404.addEventListener('input', function() {
+      mainSearchInput.value = this.value;
+      mainSearchInput.focus();
+      // Trigger search
+      const event = new Event('input', { bubbles: true });
+      mainSearchInput.dispatchEvent(event);
+    });
+  }
+});
+</script>
+{{ end }}

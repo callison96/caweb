@@ -1,0 +1,59 @@
+{{ define "main" }}
+<div class="taxonomy-page">
+  <header class="taxonomy-header">
+    <h1>Tag: {{ .Title }}</h1>
+    <p class="taxonomy-count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p>
+  </header>
+  
+  <div class="blog-posts">
+    {{ range .Pages }}
+    <article class="post-card">
+      {{ with .Params.image }}
+      <div class="post-image">
+        <a href="{{ $.RelPermalink }}">
+          <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+        </a>
+      </div>
+      {{ end }}
+      
+      <div class="post-content">
+        <header class="post-header">
+          {{ with .Params.categories }}
+          <div class="post-categories">
+            {{ range . }}
+            <a href="/categories/{{ . | urlize }}" class="category-badge">{{ . }}</a>
+            {{ end }}
+          </div>
+          {{ end }}
+          
+          <h2 class="post-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+          
+          <div class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+              {{ .Date.Format "January 2, 2006" }}
+            </time>
+            {{ with .ReadingTime }}
+            <span class="reading-time">• {{ . }} min read</span>
+            {{ end }}
+          </div>
+        </header>
+        
+        {{ with .Description }}
+        <p class="post-excerpt">{{ . }}</p>
+        {{ else }}
+        <p class="post-excerpt">{{ .Summary }}</p>
+        {{ end }}
+        
+        <a href="{{ .RelPermalink }}" class="read-more">Read more →</a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  
+  <div class="taxonomy-back">
+    <a href="/blog/">← Back to all posts</a>
+  </div>
+</div>
+{{ end }}

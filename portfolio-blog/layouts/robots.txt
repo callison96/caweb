@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Disallow admin interface
+User-agent: *
+Disallow: /admin/
+
+# Sitemap location
+Sitemap: {{ .Site.BaseURL }}sitemap.xml

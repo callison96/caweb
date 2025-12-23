@@ -1,0 +1,80 @@
+{{ define "main" }}
+<div class="portfolio-list-page">
+  <header class="portfolio-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}
+    <div class="portfolio-intro">
+      {{ . }}
+    </div>
+    {{ end }}
+  </header>
+  
+  {{ with .Site.Taxonomies.technologies }}
+  <div class="tech-filter">
+    <strong>Filter by technology:</strong>
+    <div class="tech-tags">
+      <a href="/portfolio/" class="tech-tag">All</a>
+      {{ range $name, $taxonomy := . }}
+      <a href="/technologies/{{ $name | urlize }}" class="tech-tag">
+        {{ $name }} ({{ len $taxonomy }})
+      </a>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+  
+  <div class="portfolio-projects">
+    {{ range .Pages }}
+    <article class="project-card">
+      {{ with .Params.image }}
+      <div class="project-image">
+        <a href="{{ $.RelPermalink }}">
+          <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+        </a>
+      </div>
+      {{ end }}
+      
+      <div class="project-content">
+        <header class="project-header">
+          <h2 class="project-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+          
+          <div class="project-meta">
+            {{ with .Params.role }}
+            <span class="project-role">{{ . }}</span>
+            {{ end }}
+            {{ with .Params.duration }}
+            <span class="meta-separator">•</span>
+            <span class="project-duration">{{ . }}</span>
+            {{ end }}
+          </div>
+        </header>
+        
+        {{ with .Description }}
+        <p class="project-description">{{ . }}</p>
+        {{ end }}
+        
+        {{ with .Params.technologies }}
+        <div class="project-technologies">
+          {{ range first 6 . }}
+          <span class="tech-badge">{{ . }}</span>
+          {{ end }}
+        </div>
+        {{ end }}
+        
+        <div class="project-links">
+          <a href="{{ .RelPermalink }}" class="project-link-primary">View Project →</a>
+          {{ with .Params.demoUrl }}
+          <a href="{{ . }}" class="project-link-secondary" target="_blank" rel="noopener">Live Demo</a>
+          {{ end }}
+          {{ with .Params.sourceUrl }}
+          <a href="{{ . }}" class="project-link-secondary" target="_blank" rel="noopener">Source Code</a>
+          {{ end }}
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
