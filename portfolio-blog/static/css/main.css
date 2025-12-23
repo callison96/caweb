@@ -1,0 +1,29 @@
+/* Modular CSS Structure for Portfolio Blog
+ * 
+ * This file imports all CSS modules in the correct order.
+ * Modules are organized by function for better maintainability.
+ */
+
+/* 1. Base - Variables, resets, typography */
+@import url('base.css');
+
+/* 2. Layout - Header, navigation, footer */
+@import url('layout.css');
+
+/* 3. Components - Reusable UI elements */
+@import url('components.css');
+
+/* 4. Profile - CV homepage styles */
+@import url('profile.css');
+
+/* 5. Blog - Blog list and single post */
+@import url('blog.css');
+
+/* 6. Portfolio - Portfolio list and single project */
+@import url('portfolio.css');
+
+/* 7. Search - Search functionality */
+@import url('search.css');
+
+/* 8. Responsive - Media queries */
+@import url('responsive.css');
